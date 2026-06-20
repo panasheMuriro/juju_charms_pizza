@@ -1,0 +1,20 @@
+type: charm
+name: pizza-shop
+summary: Manages customer pizza orders.
+description: A learning charm to simulate a pizza shop front.
+bases:
+  - build-on:
+      - name: ubuntu
+        channel: "22.04"
+    run-on:
+      - name: ubuntu
+        channel: "22.04"
+config:
+  options:
+    daily-special:
+      type: string
+      default: "Margherita"
+      description: "The pizza flavor of the day."
+provides:
+  pizza-order:
+    interface: pizza-delivery

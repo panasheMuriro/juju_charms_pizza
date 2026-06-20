@@ -1,0 +1,14 @@
+type: charm
+name: pizza-oven
+summary: Bakes the pizzas sent from the shop.
+description: A learning charm simulating a backend baking service.
+bases:
+  - build-on:
+      - name: ubuntu
+        channel: "22.04"
+    run-on:
+      - name: ubuntu
+        channel: "22.04"
+requires:
+  pizza-order:
+    interface: pizza-delivery
